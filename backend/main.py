@@ -1,13 +1,23 @@
 from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 
-from ai_service import analyze_crop_image
+from ai_service import (
+    analyze_crop_image,
+    translate_report,
+    farmer_chat
+)
+
 
 # =========================================
 # FASTAPI APP
 # =========================================
 
-app = FastAPI()
+app = FastAPI(
+    title="RaithuMitra AI",
+    description="AI-powered multilingual farmer assistant",
+    version="2.0"
+)
+
 
 # =========================================
 # CORS
@@ -15,25 +25,35 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+
     allow_credentials=True,
+
     allow_methods=["*"],
-    allow_headers=["*"],
+
+    allow_headers=["*"]
 )
 
+
 # =========================================
-# HOME ROUTE
+# HOME
 # =========================================
 
 @app.get("/")
-def home():
+async def home():
 
     return {
-        "message": "🌱 NEW AI VALIDATION BACKEND"
+        "message": "RaithuMithra AI Backend is running",
+        "status": "online"
     }
 
+
 # =========================================
-# ANALYZE ROUTE
+# CROP ANALYSIS
 # =========================================
 
 @app.post("/analyze-crop")
@@ -41,6 +61,55 @@ async def analyze_crop(
     file: UploadFile = File(...)
 ):
 
-    result = await analyze_crop_image(file)
+    return await analyze_crop_image(file)
 
-    return result
+
+# =========================================
+# TRANSLATE REPORT
+# =========================================
+
+@app.post("/translate")
+async def translate(
+    report: dict,
+    language: str = "en"
+):
+
+    return await translate_report(
+        report,
+        language
+    )
+
+
+# =========================================
+# FARMER CHATBOT
+# =========================================
+
+@app.post("/chat")
+async def chat(data: dict):
+
+    message = data.get(
+        "message",
+        ""
+    )
+
+    language = data.get(
+        "language",
+        "en"
+    )
+
+    crop_context = data.get(
+        "crop_context",
+        None
+    )
+
+    if not message.strip():
+
+        return {
+            "answer": "Please enter your question."
+        }
+
+    return await farmer_chat(
+        message=message,
+        language_code=language,
+        crop_context=crop_context
+    )
