@@ -1,87 +1,39 @@
-# 🚜 RaithuMitra AI
+# RaithuMitra AI
+### AI-Powered Smart Farming Assistant
 
-AI-Powered Smart Farming Assistant 🌿
+RaithuMitra AI is an AI-powered agricultural assistance platform designed to help farmers identify crop diseases through image-based analysis.
 
-RaithuMitra AI is a full-stack web application designed to help farmers identify crop diseases quickly and easily using AI-powered analysis.
+**Current Crop Support:**
+- Paddy (Rice)
+- Wheat
 
-The platform allows farmers to upload crop images and receive:
-- Disease detection
-- Confidence score
-- Symptoms
-- Treatment suggestions
-- Prevention tips
-- Telugu farmer guidance
+The application is specifically developed for these two crops. Farmers can capture or upload images of Paddy or Wheat leaves and receive AI-assisted disease predictions, symptoms, treatment recommendations, and preventive guidance.
 
----
+## Supported Crops
 
-# 🌟 Features
+RaithuMitra AI currently focuses exclusively on the following crops:
 
-✅ Crop image upload  
-✅ AI-powered crop analysis  
-✅ Animated loading experience  
-✅ Mobile responsive UI  
-✅ Telugu advice for farmers  
-✅ Live deployed frontend and backend  
-✅ FastAPI backend integration  
-✅ Modern React frontend
+### 1. Paddy (Rice)
+- Identification of supported Paddy leaf diseases.
+- Disease prediction through image analysis.
+- Symptoms, treatment recommendations, and prevention guidance.
 
----
+### 2. Wheat
+- Identification of supported Wheat diseases.
+- Disease prediction through image analysis.
+- Symptoms, treatment recommendations, and prevention guidance.
 
-# 🛠 Tech Stack
+**Note:** The application currently supports only Paddy and Wheat. Other crops are not supported at this stage.
 
-## Frontend
-- React.js
-- Axios
-- Vercel Deployment
+## Features
 
-## Backend
-- FastAPI
-- Python
-- Render Deployment
-
----
-
-# 🌐 Live Project
-
-## Frontend
-https://raithu-mitra-ai-six.vercel.app
-
-## Backend
-https://raithumitra-ai.onrender.com
-
----
-
-# 📷 Workflow
-
-1. Upload crop image
-2. AI analyzes crop disease
-3. Disease report generated
-4. Treatment & prevention displayed
-5. Telugu advice provided
-
----
-
-# 🎯 Problem Statement
-
-Farmers often struggle to identify crop diseases early, especially in remote areas with limited agricultural support.
-
-RaithuMitra AI helps provide:
-- quick disease analysis
-- farmer-friendly recommendations
-- accessible guidance
-
----
-
-# 🚀 Future Improvements
-
-- Real AI model integration
-- Weather prediction system
-- Voice assistant support
-- Multi-language support
-- Android application
-
----
-
-# 👨‍💻 Developed By
-
-Hiro 🚜🔥
+- **Crop Selection:** Choose between Paddy and Wheat.
+- **Crop Disease Detection:** AI-assisted analysis of supported crop leaf images.
+- **Image Upload:** Upload crop images for disease analysis.
+- **Camera Capture:** Capture crop images directly using supported devices.
+- **Disease Reports:** View disease predictions and confidence scores, where available.
+- **Treatment Recommendations:** Get guidance on possible treatment methods.
+- **Prevention Guidance:** Access recommendations to help prevent disease spread.
+- **Multilingual Support:** Farmer guidance in Telugu and other supported languages.
+- **Responsive Interface:** Designed for mobile phones, tablets, and desktop devices.
+- **AI Farmer Assistant:** Interactive assistance for crop-related questions.
