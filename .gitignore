@@ -1,7 +1,21 @@
-﻿backend/venv/
-backend/__pycache__/
-**/__pycache__/
+﻿# Python virtual environments
+backend/venv/
+ml_model/venv/
+
+# Python cache
+__pycache__/
 *.pyc
+
+# Frontend dependencies
 frontend/node_modules/
 frontend/dist/
+
+# Environment files
 .env
+.env.*
+
+# Machine learning datasets
+ml_model/dataset/
+
+# Oversized model
+ml_model/models/crop_disease_model.keras

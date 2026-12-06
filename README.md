@@ -36,4 +36,8 @@ RaithuMitra AI currently focuses exclusively on the following crops:
 - **Prevention Guidance:** Access recommendations to help prevent disease spread.
 - **Multilingual Support:** Farmer guidance in Telugu and other supported languages.
 - **Responsive Interface:** Designed for mobile phones, tablets, and desktop devices.
+<<<<<<< HEAD
 - **AI Farmer Assistant:** Interactive assistance for crop-related questions.
+=======
+- **AI Farmer Assistant:** Interactive assistance for crop-related questions.
+>>>>>>> a45a1767 (Update project README)

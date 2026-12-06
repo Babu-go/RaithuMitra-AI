@@ -1,16 +1,26 @@
-# React + Vite
+RaithuMitra AI — Futuristic Dashboard UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Files:
+- App.jsx
+- App.css
 
-Currently, two official plugins are available:
+Install:
+1. Copy App.jsx and App.css into your frontend/src folder.
+2. Make sure main.jsx imports App.jsx (usual Vite template does this).
+3. Start FastAPI backend, then run `npm run dev` from frontend.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Backend assumptions:
+- Scan endpoint: POST http://127.0.0.1:8000/analyze-crop
+- Multipart fields: `file` (image) and `crop_type` (`paddy` or `wheat`)
+- App tries to read common response keys such as disease, prediction, confidence, report, treatment, advice, and severity. If your backend returns different keys, update normalizeAnalysis() in App.jsx.
+- Optional environment variable in frontend/.env:
+  VITE_API_BASE_URL=http://127.0.0.1:8000
 
-## React Compiler
+Chat assumptions:
+- App tries POST /farmer-chat, then /chat, then /ask-ai with JSON:
+  { "message": "...", "question": "...", "crop_type": "paddy" }
+- A successful chat response should include answer, response, reply, message, result, or content.
+- If your backend uses a different route or request shape, change sendChat() in App.jsx.
+- Scan history is stored in this browser's localStorage. It is not a server-side database.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+This UI is limited to Paddy and Wheat only. It does not claim to detect diseases in other crops.
